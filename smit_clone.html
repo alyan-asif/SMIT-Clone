@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saylani Mass IT Training (SMIT) – IT Education in Pakistan</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --green: #1a7a3c;
+    --green-dark: #145e2e;
+    --green-light: #22a050;
+    --green-pale: #e8f5ee;
+    --gold: #c8951a;
+    --white: #ffffff;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-400: #94a3b8;
+    --gray-600: #475569;
+    --gray-800: #1e293b;
+    --black: #0a0f0a;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--gray-800);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gray-200);
+    transition: box-shadow .3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; height: 72px;
+  }
+
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+  .nav-logo img { height: 44px; object-fit: contain; }
+  .nav-logo-text { font-size: 1.1rem; font-weight: 700; color: var(--green); line-height: 1.1; }
+  .nav-logo-text span { display: block; font-size: .65rem; font-weight: 500; color: var(--gray-600); }
+
+  .nav-links { display: flex; align-items: center; gap: 6px; list-style: none; }
+  .nav-links > li > a {
+    padding: 8px 14px; border-radius: 8px; text-decoration: none;
+    font-size: .9rem; font-weight: 500; color: var(--gray-800);
+    transition: background .2s, color .2s;
+  }
+  .nav-links > li > a:hover { background: var(--green-pale); color: var(--green); }
+
+  .nav-dropdown { position: relative; }
+  .nav-dropdown > a::after { content: ' ▾'; font-size: .7rem; }
+  .dropdown-mega {
+    display: none; position: absolute; top: calc(100% + 8px); left: -20px;
+    background: white; border-radius: 14px; box-shadow: var(--shadow-lg);
+    border: 1px solid var(--gray-200); padding: 20px; width: 680px;
+    grid-template-columns: repeat(3,1fr); gap: 0;
+    animation: dropFade .2s ease;
+  }
+  @keyframes dropFade { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+  .nav-dropdown:hover .dropdown-mega { display: grid; }
+
+  .drop-col { padding: 0 16px; }
+  .drop-col:not(:last-child) { border-right: 1px solid var(--gray-100); }
+  .drop-col h4 { font-size: .75rem; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 10px; }
+  .drop-col a { display: block; font-size: .85rem; color: var(--gray-600); text-decoration: none; padding: 5px 0; transition: color .2s; }
+  .drop-col a:hover { color: var(--green); }
+
+  .nav-cta {
+    padding: 10px 22px; background: var(--green); color: white !important;
+    border-radius: 50px; font-weight: 600; font-size: .88rem;
+    transition: background .2s, transform .2s;
+  }
+  .nav-cta:hover { background: var(--green-dark) !important; transform: scale(1.04); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--gray-800); border-radius: 2px; transition: .3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; padding-top: 72px;
+    background: linear-gradient(135deg, #0d4a22 0%, #1a7a3c 40%, #0f6b35 70%, #1e3a2a 100%);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%; filter: blur(80px); opacity: .25;
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  .hero-orb.o1 { width: 500px; height: 500px; background: #22d05a; top: -100px; right: -100px; }
+  .hero-orb.o2 { width: 300px; height: 300px; background: #c8951a; bottom: 100px; left: -50px; animation-delay: -4s; }
+  @keyframes orbFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-30px)} }
+
+  .hero-inner {
+    max-width: 1280px; margin: 0 auto; padding: 60px 24px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+    position: relative; z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+    color: #90edb3; padding: 6px 16px; border-radius: 50px; font-size: .8rem; font-weight: 500;
+    margin-bottom: 20px; backdrop-filter: blur(8px);
+    animation: fadeUp .6s ease both;
+  }
+  .hero-badge .dot { width: 7px; height: 7px; background: #4ade80; border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.6;transform:scale(1.3)} }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 4vw, 3.4rem); font-weight: 800;
+    color: white; line-height: 1.15; margin-bottom: 16px;
+    animation: fadeUp .6s .1s ease both;
+  }
+  .hero h1 span { color: #4ade80; }
+
+  .hero-sub {
+    font-size: 1.05rem; color: rgba(255,255,255,.75); line-height: 1.7; margin-bottom: 32px;
+    animation: fadeUp .6s .2s ease both;
+  }
+
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp .6s .3s ease both; }
+  .btn-primary {
+    padding: 14px 30px; background: white; color: var(--green);
+    border-radius: 50px; font-weight: 700; font-size: .95rem; text-decoration: none;
+    transition: transform .2s, box-shadow .2s; box-shadow: 0 4px 20px rgba(0,0,0,.2);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,.25); }
+  .btn-outline {
+    padding: 14px 30px; border: 2px solid rgba(255,255,255,.6); color: white;
+    border-radius: 50px; font-weight: 600; font-size: .95rem; text-decoration: none;
+    transition: background .2s, border-color .2s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,.1); border-color: white; }
+
+  .hero-visual { position: relative; animation: fadeUp .6s .15s ease both; }
+  .hero-img-wrap {
+    position: relative; display: flex; justify-content: center;
+  }
+  .hero-img-wrap img { width: 100%; max-width: 460px; filter: drop-shadow(0 20px 60px rgba(0,0,0,.4)); }
+
+  .hero-float-card {
+    position: absolute; background: white; border-radius: 14px;
+    padding: 12px 16px; box-shadow: var(--shadow-lg); display: flex; align-items: center; gap: 10px;
+    animation: cardFloat 6s ease-in-out infinite;
+  }
+  @keyframes cardFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  .hero-float-card.c1 { bottom: 30px; left: -20px; animation-delay: 0s; }
+  .hero-float-card.c2 { top: 40px; right: -10px; animation-delay: -3s; }
+  .hero-float-card .icon { width: 38px; height: 38px; border-radius: 10px; background: var(--green-pale); display: flex; align-items: center; justify-content: center; color: var(--green); font-size: 1.1rem; }
+  .hero-float-card .card-info p { font-size: .75rem; color: var(--gray-400); }
+  .hero-float-card .card-info strong { font-size: .85rem; color: var(--gray-800); }
+
+  /* ── STATS ── */
+  .stats {
+    background: white; padding: 40px 24px;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .stats-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 0;
+  }
+  .stat-item {
+    text-align: center; padding: 20px;
+    border-right: 1px solid var(--gray-100);
+  }
+  .stats {
+    background: linear-gradient(to right, rgb(11, 115, 183), rgba(109, 168, 0, 0.71));
+    opacity: 1;
+    transform: none;
+}
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-size: 2.5rem; font-weight: 800; color: var(--white); display: block; line-height: 1; }
+  .stat-label { font-size: .8rem; color: var(--white); font-weight: 500; margin-top: 4px; text-transform: uppercase; letter-spacing: .06em; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── SECTION DEFAULTS ── */
+  section { padding: 80px 24px; }
+  .container { max-width: 1280px; margin: 0 auto; }
+  .section-label { font-size: .8rem; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: .12em; margin-bottom: 10px; }
+  .section-title { font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: 800; color: var(--gray-800); line-height: 1.2; }
+  .section-title span { color: var(--green); }
+
+  /* ── WHY CHOOSE ── */
+  .why { background: var(--gray-50); }
+  .why-header { text-align: center; margin-bottom: 56px; }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 24px;
+  }
+  .why-card {
+    background: white; border-radius: var(--radius); padding: 28px 24px;
+    border: 1px solid var(--gray-100); text-align: center;
+    transition: transform .3s, box-shadow .3s;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .5s, transform .5s, box-shadow .3s;
+  }
+  .why-card.visible { opacity: 1; transform: translateY(0); }
+  .why-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .why-icon {
+    width: 70px; height: 70px; border-radius: 16px; background: var(--green-pale);
+    display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;
+    font-size: 1.8rem; color: var(--green);
+  }
+  .why-card h3 { font-size: 1.0rem; font-weight: 700; color: var(--gray-800); margin-bottom: 6px; }
+  .why-card p { font-size: .85rem; color: var(--gray-600); line-height: 1.6; }
+
+  /* ── COURSES ── */
+  .courses-section { background: white; }
+  .courses-header { margin-bottom: 40px; }
+  .courses-header-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+
+  .tab-bar {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px;
+  }
+  .tab-btn {
+    padding: 8px 20px; border-radius: 50px; border: none; cursor: pointer;
+    font-family: 'Poppins', sans-serif; font-size: .85rem; font-weight: 600;
+    background: var(--gray-100); color: var(--gray-600);
+    transition: background .2s, color .2s;
+  }
+  .tab-btn.active { background: var(--green); color: white; }
+  .tab-btn:hover:not(.active) { background: var(--green-pale); color: var(--green); }
+
+  .courses-grid {
+    display: grid; grid-template-columns: repeat(4,1fr); gap: 20px;
+  }
+
+  .course-card {
+    border-radius: var(--radius); overflow: hidden; border: 1px solid var(--gray-100);
+    background: white; transition: transform .3s, box-shadow .3s;
+    opacity: 0; transform: translateY(20px);
+  }
+  .course-card.visible { opacity: 1; transform: translateY(0); transition: opacity .5s, transform .5s, box-shadow .3s; }
+  .course-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .course-img { position: relative; overflow: hidden; }
+  .course-img img { width: 100%; height: 170px; object-fit: cover; display: block; transition: transform .4s; }
+  .course-card:hover .course-img img { transform: scale(1.06); }
+  .admission-badge {
+    position: absolute; top: 10px; right: 10px;
+    background: var(--green); color: white;
+    font-size: .65rem; font-weight: 700; padding: 4px 10px; border-radius: 50px;
+    text-transform: uppercase; letter-spacing: .04em;
+  }
+  .course-body { padding: 16px; }
+  .course-body h3 { font-size: .92rem; font-weight: 700; color: var(--gray-800); margin-bottom: 6px; }
+  .course-body p { font-size: .78rem; color: var(--gray-600); line-height: 1.5; margin-bottom: 12px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .course-footer { display: flex; align-items: center; justify-content: space-between; }
+  .course-duration { font-size: .75rem; color: var(--gray-400); }
+  .course-duration strong { color: var(--gray-800); }
+  .enroll-btn {
+    padding: 6px 16px; background: var(--green); color: white; border: none;
+    border-radius: 50px; font-size: .78rem; font-weight: 600; cursor: pointer;
+    font-family: 'Poppins', sans-serif; transition: background .2s;
+  }
+  .enroll-btn:hover { background: var(--green-dark); }
+
+  .see-all-wrap { text-align: center; margin-top: 40px; }
+  .see-all {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 30px; border: 2px solid var(--green); color: var(--green);
+    border-radius: 50px; font-weight: 600; text-decoration: none; font-size: .9rem;
+    transition: background .2s, color .2s;
+  }
+  .see-all:hover { background: var(--green); color: white; }
+
+  /* ── REVIEWS ── */
+  .reviews-section { background: var(--gray-50); overflow: hidden; }
+  .reviews-header { text-align: center; margin-bottom: 48px; }
+  .reviews-track { display: flex; gap: 20px; animation: scrollTrack 30s linear infinite; width: max-content; }
+  .reviews-track:hover { animation-play-state: paused; }
+
+  @keyframes scrollTrack { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  .review-card {
+    width: 320px; flex-shrink: 0; background: white; border-radius: var(--radius);
+    padding: 24px; border: 1px solid var(--gray-100); box-shadow: var(--shadow);
+  }
+  .review-stars { color: #f59e0b; font-size: .9rem; margin-bottom: 10px; }
+  .review-text { font-size: .85rem; color: var(--gray-600); line-height: 1.7; margin-bottom: 16px; }
+  .review-author { display: flex; align-items: center; gap: 10px; }
+  .review-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--green-pale); border: 2px solid var(--green); object-fit: cover; display: flex; align-items: center; justify-content: center; color: var(--green); font-weight: 700; }
+  .review-name { font-weight: 600; font-size: .85rem; color: var(--gray-800); }
+  .review-course { font-size: .75rem; color: var(--gray-400); }
+
+  /* ── CAMPUSES ── */
+  .campuses-section { background: white; }
+  .campuses-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .campuses-map { position: relative; }
+  .campuses-map img { width: 100%; filter: drop-shadow(0 10px 30px rgba(26,122,60,.2)); }
+
+  .city-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .city-pill {
+    padding: 8px 18px; border-radius: 50px; background: var(--gray-100); border: none;
+    font-family: 'Poppins', sans-serif; font-size: .85rem; font-weight: 500; cursor: pointer;
+    color: var(--gray-700); transition: background .2s, color .2s;
+  }
+  .city-pill:hover, .city-pill.active { background: var(--green); color: white; }
+
+  /* ── VISION ── */
+  .vision-section {
+    background: linear-gradient(135deg, #0d4a22, #1a7a3c);
+    color: white; text-align: center;
+  }
+  .vision-section .section-label { color: #4ade80; }
+  .vision-section .section-title { color: white; }
+  .vision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 56px; }
+  .vision-card {
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+    border-radius: var(--radius); padding: 36px 28px; text-align: left;
+    backdrop-filter: blur(8px);
+  }
+  .vision-num { font-size: 2.6rem; font-weight: 800; color: #4ade80; margin-bottom: 8px; }
+  .vision-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+  .vision-card p { font-size: .88rem; color: rgba(255,255,255,.75); line-height: 1.7; }
+  .vision-btns { display: flex; gap: 14px; justify-content: center; margin-top: 48px; flex-wrap: wrap; }
+
+  /* ── ALUMNI ── */
+  .alumni-section { background: var(--gray-50); }
+  .alumni-inner { display: grid; gap: 60px; align-items: center; }
+  .alumni-img img { width: 100%; border-radius: 20px; }
+  .alumni-text .section-label { margin-bottom: 10px; }
+  .alumni-text .section-title { margin-bottom: 20px; }
+  .alumni-text {
+    text-align: center;
+}
+  .alumni-text p { font-size: 1rem; color: var(--gray-600); line-height: 1.8; margin-bottom: 24px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black); color: rgba(255,255,255,.7);
+    padding: 60px 24px 0;
+  }
+  .footer-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+  .footer-brand .logo-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .footer-brand .logo-wrap img { height: 40px; filter: brightness(10); }
+  .footer-brand p { font-size: .85rem; line-height: 1.7; margin-bottom: 16px; color: rgba(255,255,255,.6); }
+  .footer-brand .contact-info { font-size: .83rem; }
+  .footer-brand .contact-info a { color: rgba(255,255,255,.6); text-decoration: none; display: block; margin-bottom: 4px; }
+  .footer-brand .contact-info a:hover { color: #4ade80; }
+
+  .footer-col h4 { color: white; font-size: .9rem; font-weight: 700; margin-bottom: 16px; }
+  .footer-col a { display: block; font-size: .83rem; color: rgba(255,255,255,.55); text-decoration: none; margin-bottom: 8px; transition: color .2s; }
+  .footer-col a:hover { color: #4ade80; }
+
+  .footer-bottom {
+    max-width: 1280px; margin: 40px auto 0;
+    border-top: 1px solid rgba(255,255,255,.08);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; font-size: .8rem; flex-wrap: wrap; gap: 10px;
+  }
+  .footer-bottom a { color: rgba(255,255,255,.5); text-decoration: none; }
+  .footer-bottom a:hover { color: #4ade80; }
+  .footer-bottom-links { display: flex; gap: 20px; }
+
+  /* ── MOBILE NAV ── */
+  .mobile-menu {
+    display: none; flex-direction: column; gap: 0;
+    background: white; padding: 0; border-top: 1px solid var(--gray-100);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { padding: 14px 24px; border-bottom: 1px solid var(--gray-50); font-size: .9rem; color: var(--gray-800); text-decoration: none; }
+  .mobile-menu a:hover { background: var(--green-pale); color: var(--green); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── BACK TO TOP ── */
+  .back-top {
+    position: fixed; bottom: 28px; right: 28px; z-index: 999;
+    width: 44px; height: 44px; background: var(--green); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 1rem; box-shadow: var(--shadow-lg);
+    opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s;
+    cursor: pointer; text-decoration: none;
+  }
+  .back-top.show { opacity: 1; pointer-events: all; }
+  .back-top:hover { transform: translateY(-3px); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width:1024px) {
+    .courses-grid { grid-template-columns: repeat(3,1fr); }
+    .why-grid { grid-template-columns: repeat(2,1fr); }
+  }
+  @media(max-width:768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .hero-inner { grid-template-columns: 1fr; text-align: center; }
+    .hero-visual { display: none; }
+    .hero-btns { justify-content: center; }
+    .stats-inner { grid-template-columns: repeat(2,1fr); }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--gray-100); }
+    .why-grid { grid-template-columns: 1fr; }
+    .courses-grid { grid-template-columns: repeat(2,1fr); }
+    .campuses-inner { grid-template-columns: 1fr; }
+    .vision-grid { grid-template-columns: 1fr; }
+    .alumni-inner { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+  }
+  @media(max-width:480px) {
+    .courses-grid { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: 1fr; }
+    .stat-item { border-right: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <img src="https://www.saylanimit.com/assets/transparent_logo.png" alt="SMIT Logo" onerror="this.style.display='none'">
+      <div class="nav-logo-text">SMIT <span>Saylani Mass IT Training</span></div>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li class="nav-dropdown">
+        <a href="#courses">Courses</a>
+        <div class="dropdown-mega">
+          <div class="drop-col">
+            <h4>Development</h4>
+            <a href="#">Flutter App Dev</a>
+            <a href="#">AI & Chatbot</a>
+            <a href="#">Python Programming</a>
+            <a href="#">Generative AI</a>
+          </div>
+          <div class="drop-col">
+            <h4>Designing</h4>
+            <a href="#">3D Animation</a>
+            <a href="#">3D Visualization</a>
+            <a href="#">Video Animation</a>
+            <a href="#">Graphic Designing</a>
+          </div>
+          <div class="drop-col">
+            <h4>Networking</h4>
+            <a href="#">IT Professional</a>
+            <a href="#">Cyber Security</a>
+            <a href="#">Cisco CCNP</a>
+            <a href="#">IT Essentials</a>
+            <h4 style="margin-top:14px">Entrepreneurship</h4>
+            <a href="#">Amazon FBA</a>
+            <a href="#">Freelancing</a>
+            <a href="#">Shopify</a>
+          </div>
+        </div>
+      </li>
+      <li><a href="#campuses">Campuses</a></li>
+      <li><a href="#">Check Result</a></li>
+      <li><a href="#" class="nav-cta">Enroll Now</a></li>
+    </ul>
+
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#">Home</a>
+    <a href="#about">About</a>
+    <a href="#courses">Courses</a>
+    <a href="#campuses">Campuses</a>
+    <a href="#">Check Result</a>
+    <a href="#" style="color:var(--green);font-weight:700">Enroll Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-orb o1"></div>
+  <div class="hero-orb o2"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Pakistan's #1 IT Training Institute
+      </div>
+      <h1>Building Pakistan's <span>Tech Future</span></h1>
+      <p class="hero-sub">Changing Lives. Building Careers. Shaping the Future.<br>Join thousands of students transforming their lives through quality IT education.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn-primary">ENROLL NOW</a>
+        <a href="#courses" class="btn-outline">EXPLORE COURSES</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-wrap">
+        <img src="https://www.saylanimit.com/assets/shahmeer.svg" alt="Student" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 300 400%22><rect width=%22300%22 height=%22400%22 fill=%22rgba(255,255,255,0.05)%22 rx=%2220%22/><text x=%22150%22 y=%22210%22 text-anchor=%22middle%22 fill=%22rgba(255,255,255,0.3)%22 font-size=%2218%22>Student Image</text></svg>'">
+        <div class="hero-float-card c1">
+          <div class="icon"><i class="fas fa-users"></i></div>
+          <div class="card-info"><p>Total Students</p><strong>50,000+</strong></div>
+        </div>
+        <div class="hero-float-card c2">
+          <div class="icon"><i class="fas fa-graduation-cap"></i></div>
+          <div class="card-info"><p>Courses Available</p><strong>30+ Programs</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <span class="stat-num" data-count="50000" data-suffix="+">0</span>
+      <span class="stat-label">Students Trained</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-count="500" data-suffix="+">0</span>
+      <span class="stat-label">Trainers</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-count="70" data-suffix="%">0</span>
+      <span class="stat-label">Employment Success</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" data-count="150" data-suffix="+">0</span>
+      <span class="stat-label">Startups Launched</span>
+    </div>
+  </div>
+</div>
+
+<!-- WHY CHOOSE SMIT -->
+<section class="why" id="about">
+  <div class="container">
+    <div class="why-header reveal">
+      <p class="section-label">Why Choose SMIT?</p>
+      <h2 class="section-title">Empowering You with <span>World-Class IT Training</span> & Proven Success</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-laptop-code"></i></div>
+        <h3>Hands-On Training & Real-World Projects</h3>
+        <p>Learn by doing with industry-relevant projects that prepare you for the real world.</p>
+      </div>
+      <div class="why-card" style="transition-delay:.1s">
+        <div class="why-icon"><i class="fas fa-briefcase"></i></div>
+        <h3>70% Employment & Freelancing Success Rate</h3>
+        <p>Our graduates land jobs and freelancing gigs at an exceptional rate across Pakistan and globally.</p>
+      </div>
+      <div class="why-card" style="transition-delay:.2s">
+        <div class="why-icon"><i class="fas fa-globe"></i></div>
+        <h3>150+ Startups Launched Globally</h3>
+        <p>Our alumni have founded successful startups around the world, driving innovation.</p>
+      </div>
+      <div class="why-card" style="transition-delay:.3s">
+        <div class="why-icon"><i class="fas fa-graduation-cap"></i></div>
+        <h3>Affordable & Accessible Education for All</h3>
+        <p>Quality IT education made affordable so every Pakistani youth can access it.</p>
+      </div>
+      <div class="why-card" style="transition-delay:.4s">
+        <div class="why-icon"><i class="fas fa-network-wired"></i></div>
+        <h3>Recognized by Cisco & Global Tech Giants</h3>
+        <p>Our certifications are recognized internationally by Cisco and other top tech companies.</p>
+      </div>
+      <div class="why-card" style="transition-delay:.5s">
+        <div class="why-icon"><i class="fas fa-flag"></i></div>
+        <h3>Pakistan's Largest IT Training Provider</h3>
+        <p>With campuses across Pakistan, SMIT is the nation's leading IT training institute.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses-section" id="courses">
+  <div class="container">
+    <div class="courses-header">
+      <div class="courses-header-row reveal">
+        <div>
+          <p class="section-label">Our Programs</p>
+          <h2 class="section-title">Browse Our <span>Top Courses</span></h2>
+        </div>
+        <a href="#" class="see-all" style="flex-shrink:0">See All Courses <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="tab-bar reveal">
+        <button class="tab-btn active" onclick="filterCourses('all',this)">Admissions Open</button>
+        <button class="tab-btn" onclick="filterCourses('development',this)">Development</button>
+        <button class="tab-btn" onclick="filterCourses('designing',this)">Designing</button>
+        <button class="tab-btn" onclick="filterCourses('networking',this)">Networking</button>
+        <button class="tab-btn" onclick="filterCourses('vocational',this)">Vocational Training</button>
+      </div>
+    </div>
+
+    <div class="courses-grid" id="coursesGrid">
+      <!-- Development -->
+      <div class="course-card" data-cat="development">
+        <div class="course-img">
+          <img src="https://res.cloudinary.com/saylani-welfare/image/upload/v1764063171/SMIT/Courses/WMA.jpg" alt="Web Dev" onerror="this.src='https://placehold.co/400x170/1a7a3c/white?text=Web+Dev'">
+          <span class="admission-badge">Admissions Open</span>
+        </div>
+        <div class="course-body">
+          <h3>Modern Web Application Development</h3>
+          <p>Full-stack web development from fundamentals to advanced frameworks.</p>
+          <div class="course-footer">
+            <div class="course-duration">Duration: <strong>12 months</strong></div>
+            <button class="enroll-btn">Enroll Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-cat="development">
+        <div class="course-img">
+          <img src="https://res.cloudinary.com/saylani-welfare/image/upload/v1764064467/SMIT/Courses/AGI.jpg" alt="Agentic AI" onerror="this.src='https://placehold.co/400x170/1a7a3c/white?text=Agentic+AI'">
+          <span class="admission-badge">Admissions Open</span>
+        </div>
+        <div class="course-body">
+          <h3>Agentic AI</h3>
+          <p>Agentic AI, LLMs, Generative AI — build intelligent autonomous systems.</p>
+          <div class="course-footer">
+            <div class="course-duration">Duration: <strong>12 months</strong></div>
+            <button class="enroll-btn">Enroll Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-cat="development">
+        <div class="course-img">
+          <img src="https://res.cloudinary.com/saylani-welfare/image/upload/v1764061428/SMIT/Courses/PY.jpg" alt="Python" onerror="this.src='https://placehold.co/400x170/1a7a3c/white?text=Python'">
+          <span class="admission-badge">Admissions Open</span>
+        </div>
+        <div class="course-body">
+          <h3>Python Programming</h3>
+          <p>Introduction to programming and the Python language with hands-on projects.</p>
+          <div class="course-footer">
+            <div class="course-duration">Duration: <strong>3 months</strong></div>
+            <button class="enroll-btn">Enroll Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-cat="development">
+        <div class="course-img">
+          <img src="https://res.cloudinary.com/saylani-welfare/image/upload/v1764061508/SMIT/Courses/AIC.jpg" alt="AI Chatbot" onerror="this.src='https://placehold.co/400x170/1a7a3c/white?text=AI+%26+Chatbot'">
+          <span class="admission-badge">Admissions Open</span>
+        </div>
+        <div class="course-body">
+          <h3>Generative AI & Chatbot</h3>
+          <p>JavaScript, Node.js, Dialogflow, React, Alexa, MongoDB and more.</p>
+          <div class="course-footer">
+            <div class="course-duration">Duration: <strong>6 months</strong></div>
+            <button class="enroll-btn">Enroll Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Designing -->
+      <div class="course-card" data-cat="designing">
+        <div class="course-img">
+          <img src="https://res.cloudinary.com/saylani-welfare/image/upload/v1764064487/SMIT/Courses/GDA.jpg" alt="Graphic Design" onerror="this.src='https://placehold.co/400x170/1a7a3c/white?text=Graphic+Design'">
+          <span class="admission-badge">Admissions Open</span>
+        </div>
+        <div class="course-body">
+          <h3>Graphic Designing With AI</h3>
+          <p>Transform from a beginner into a commercial-ready creative designer.</p>
+          <div class="course-footer">
+            <div class="course-duration">Duration: <strong>6 months</strong></div>
+            <button class="enroll-btn">Enroll Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-cat="designing">
+        <div class="course-img">
+          <img src="https://res.cloudinary.com/saylani-welfare/image/upload/v1764064506/SMIT/Courses/UIUXA.jpg" alt="UI UX" onerror="this.src='https://placehold.co/400x170/1a7a3c/white?text=UI+UX+Design'">
+          <span class="admission-badge">Admissions Open</span>
+        </div>
+        <div class="course-body">
+          <h3>UI UX Design With AI</h3>
+          <p>Step into the future of product design with AI-powered design tools.</p>
+          <div class="course-footer">
+            <div class="course-duration">Duration: <strong>4 months</strong></div>
+            <button class="enroll-btn">Enroll Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Networking -->
+      <div class="course-card" data-cat="networking">
+        <div class="course-img">
+          <img src="https://res.cloudinary.com/saylani-welfare/image/upload/v1764063950/SMIT/Courses/CSP.jpg" alt="Cyber Security" onerror="this.src='https://placehold.co/400x170/1a7a3c/white?text=Cyber+Security'">
+          <span class="admission-badge">Admissions Open</span>
+        </div>
+        <div class="course-body">
+          <h3>Cyber Security Professional</h3>
+          <p>Master ethical hacking, network defense, and security protocols.</p>
+          <div class="course-footer">
+            <div class="course-duration">Duration: <strong>6 months</strong></div>
+            <button class="enroll-btn">Enroll Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-cat="networking">
+        <div class="course-img">
+          <img src="https://res.cloudinary.com/saylani-welfare/image/upload/v1764062068/SMIT/Courses/CCNP.jpg" alt="CCNP" onerror="this.src='https://placehold.co/400x170/1a7a3c/white?text=CCNP'">
+          <span class="admission-badge">Admissions Open</span>
+        </div>
+        <div class="course-body">
+          <h3>Cisco Certified Networking Professional</h3>
+          <p>EIGRP, OSPF, BGP, network design and enterprise routing solutions.</p>
+          <div class="course-footer">
+            <div class="course-duration">Duration: <strong>5 months</strong></div>
+            <button class="enroll-btn">Enroll Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vocational -->
+      <div class="course-card" data-cat="vocational">
+        <div class="course-img">
+          <img src="https://res.cloudinary.com/saylani-welfare/image/upload/v1764063345/SMIT/Courses/FLC.jpg" alt="Freelancing" onerror="this.src='https://placehold.co/400x170/1a7a3c/white?text=Freelancing'">
+          <span class="admission-badge">Admissions Open</span>
+        </div>
+        <div class="course-body">
+          <h3>Freelancing</h3>
+          <p>Digital marketing, SEO, social media, and online earning strategies.</p>
+          <div class="course-footer">
+            <div class="course-duration">Duration: <strong>8 months</strong></div>
+            <button class="enroll-btn">Enroll Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-cat="vocational">
+        <div class="course-img">
+          <img src="https://res.cloudinary.com/saylani-welfare/image/upload/v1764064529/SMIT/Courses/DMA.jpg" alt="Digital Marketing" onerror="this.src='https://placehold.co/400x170/1a7a3c/white?text=Digital+Marketing'">
+          <span class="admission-badge">Admissions Open</span>
+        </div>
+        <div class="course-body">
+          <h3>Digital Marketing With AI</h3>
+          <p>Introduction to marketing strategies, SEO, social media and AI tools.</p>
+          <div class="course-footer">
+            <div class="course-duration">Duration: <strong>5 months</strong></div>
+            <button class="enroll-btn">Enroll Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-cat="development">
+        <div class="course-img">
+          <img src="https://res.cloudinary.com/saylani-welfare/image/upload/v1764064025/SMIT/Courses/ITE.jpg" alt="IT Support" onerror="this.src='https://placehold.co/400x170/1a7a3c/white?text=IT+Support'">
+          <span class="admission-badge">Admissions Open</span>
+        </div>
+        <div class="course-body">
+          <h3>IT Support Engineer</h3>
+          <p>Hardware, software troubleshooting, and enterprise IT support skills.</p>
+          <div class="course-footer">
+            <div class="course-duration">Duration: <strong>3 months</strong></div>
+            <button class="enroll-btn">Enroll Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="course-card" data-cat="designing">
+        <div class="course-img">
+          <img src="https://res.cloudinary.com/saylani-welfare/image/upload/v1764063900/SMIT/Courses/SAB.jpg" alt="Skill Bootcamp" onerror="this.src='https://placehold.co/400x170/1a7a3c/white?text=Skill+Bootcamp'">
+          <span class="admission-badge">Admissions Open</span>
+        </div>
+        <div class="course-body">
+          <h3>Skill Accelerator Bootcamp</h3>
+          <p>Fast-track your IT career with our intensive bootcamp program.</p>
+          <div class="course-footer">
+            <div class="course-duration">Duration: <strong>4 months</strong></div>
+            <button class="enroll-btn">Enroll Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="see-all-wrap reveal">
+      <a href="#" class="see-all">See All Courses <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section">
+  <div class="container">
+    <div class="reviews-header reveal">
+      <p class="section-label">Student Reviews</p>
+      <h2 class="section-title">What Our <span>Students Say</span> About Us</h2>
+    </div>
+  </div>
+  <div style="overflow:hidden; padding: 10px 0;">
+    <div class="reviews-track">
+      <!-- First set -->
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"SMIT changed my life completely. I went from having no coding knowledge to landing a full-time developer job in just 8 months. The instructors are world-class!"</p>
+        <div class="review-author">
+          <div class="review-avatar">MS</div>
+          <div><div class="review-name">Muhammad Saad</div><div class="review-course">Web Development Graduate</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The Cyber Security course at SMIT is incredibly comprehensive. I passed my certification exam on the first try thanks to their amazing teaching methodology."</p>
+        <div class="review-author">
+          <div class="review-avatar">MF</div>
+          <div><div class="review-name">Muhammad Fasih</div><div class="review-course">Cyber Security Graduate</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"SMIT gave me the confidence and skills to start freelancing. I'm now earning more than I ever imagined. Highly recommend to every young Pakistani."</p>
+        <div class="review-author">
+          <div class="review-avatar">KA</div>
+          <div><div class="review-name">Kamran Ahmed</div><div class="review-course">Freelancing Graduate</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The Python Programming course exceeded all my expectations. The hands-on projects helped me build a solid portfolio that impressed my employer."</p>
+        <div class="review-author">
+          <div class="review-avatar">MA</div>
+          <div><div class="review-name">Muhammad Ashir</div><div class="review-course">Python Programming Graduate</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Best decision I ever made was to enroll at SMIT. The Graphic Designing course taught me skills I use every single day in my design studio."</p>
+        <div class="review-author">
+          <div class="review-avatar">WA</div>
+          <div><div class="review-name">Wahaj Ahmed</div><div class="review-course">Graphic Design Graduate</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"SMIT's AI course is absolutely cutting-edge. I learned things that even people with CS degrees don't know. Phenomenal curriculum and support!"</p>
+        <div class="review-author">
+          <div class="review-avatar">HA</div>
+          <div><div class="review-name">Hamza Abdul Rehman</div><div class="review-course">AI & Chatbot Graduate</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The instructors at SMIT are amazing. They go beyond the curriculum to make sure every student understands the concepts and can apply them in real life."</p>
+        <div class="review-author">
+          <div class="review-avatar">SG</div>
+          <div><div class="review-name">Syed Ghulam Ali Shah</div><div class="review-course">IT Professional Graduate</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I enrolled in the CCNP course and now I'm working at a top telecom company. SMIT's training is unmatched and the certification is recognized globally!"</p>
+        <div class="review-author">
+          <div class="review-avatar">AR</div>
+          <div><div class="review-name">Arham Raza</div><div class="review-course">CCNP Graduate</div></div>
+        </div>
+      </div>
+      <!-- Duplicate for infinite scroll -->
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"SMIT changed my life completely. I went from having no coding knowledge to landing a full-time developer job in just 8 months. The instructors are world-class!"</p>
+        <div class="review-author">
+          <div class="review-avatar">MS</div>
+          <div><div class="review-name">Muhammad Saad</div><div class="review-course">Web Development Graduate</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The Cyber Security course at SMIT is incredibly comprehensive. I passed my certification exam on the first try thanks to their amazing teaching methodology."</p>
+        <div class="review-author">
+          <div class="review-avatar">MF</div>
+          <div><div class="review-name">Muhammad Fasih</div><div class="review-course">Cyber Security Graduate</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"SMIT gave me the confidence and skills to start freelancing. I'm now earning more than I ever imagined. Highly recommend to every young Pakistani."</p>
+        <div class="review-author">
+          <div class="review-avatar">KA</div>
+          <div><div class="review-name">Kamran Ahmed</div><div class="review-course">Freelancing Graduate</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The Python Programming course exceeded all my expectations. The hands-on projects helped me build a solid portfolio that impressed my employer."</p>
+        <div class="review-author">
+          <div class="review-avatar">MA</div>
+          <div><div class="review-name">Muhammad Ashir</div><div class="review-course">Python Programming Graduate</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Best decision I ever made was to enroll at SMIT. The Graphic Designing course taught me skills I use every single day in my design studio."</p>
+        <div class="review-author">
+          <div class="review-avatar">WA</div>
+          <div><div class="review-name">Wahaj Ahmed</div><div class="review-course">Graphic Design Graduate</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"SMIT's AI course is absolutely cutting-edge. I learned things that even people with CS degrees don't know. Phenomenal curriculum and support!"</p>
+        <div class="review-author">
+          <div class="review-avatar">HA</div>
+          <div><div class="review-name">Hamza Abdul Rehman</div><div class="review-course">AI & Chatbot Graduate</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The instructors at SMIT are amazing. They go beyond the curriculum to make sure every student understands the concepts and can apply them in real life."</p>
+        <div class="review-author">
+          <div class="review-avatar">SG</div>
+          <div><div class="review-name">Syed Ghulam Ali Shah</div><div class="review-course">IT Professional Graduate</div></div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"I enrolled in the CCNP course and now I'm working at a top telecom company. SMIT's training is unmatched and the certification is recognized globally!"</p>
+        <div class="review-author">
+          <div class="review-avatar">AR</div>
+          <div><div class="review-name">Arham Raza</div><div class="review-course">CCNP Graduate</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPUSES -->
+<section class="campuses-section" id="campuses">
+  <div class="container">
+    <div class="campuses-inner">
+      <div>
+        <div class="reveal">
+          <p class="section-label">Join the Revolution</p>
+          <h2 class="section-title">Find Saylani <span>Campuses</span> Near You</h2>
+          <p style="color:var(--gray-600);margin-top:14px;line-height:1.8;font-size:.95rem">Campuses of Saylani Welfare Trust are located in various cities across Pakistan. Select your city and view the nearest campus details.</p>
+        </div>
+        <div class="city-pills reveal" style="transition-delay:.2s">
+          <button class="city-pill active">Karachi</button>
+          <button class="city-pill">Faisalabad</button>
+          <button class="city-pill">Hyderabad</button>
+          <button class="city-pill">Peshawar</button>
+          <button class="city-pill">Quetta</button>
+          <button class="city-pill">Islamabad</button>
+          <button class="city-pill">Rawalpindi</button>
+          <button class="city-pill">Gujranwala</button>
+          <button class="city-pill">Sukkur</button>
+          <button class="city-pill">Lakki Marwat</button>
+        </div>
+        <div id="campusInfo" style="margin-top:24px;padding:20px;background:var(--green-pale);border-radius:var(--radius);border-left:4px solid var(--green);display:none">
+          <h4 style="color:var(--green);margin-bottom:6px" id="campusCity"></h4>
+          <p id="campusAddress" style="font-size:.88rem;color:var(--gray-700)"></p>
+        </div>
+        <div style="margin-top:24px" class="reveal" style="transition-delay:.3s">
+          <a href="#" style="display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:700;text-decoration:none;font-size:.9rem">
+            See All Campuses <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+      <div class="campuses-map reveal" style="transition-delay:.15s">
+        <img src="https://www.saylanimit.com/assets/pk_map.svg" alt="Pakistan Map" onerror="this.outerHTML='<div style=\'background:var(--green-pale);border-radius:20px;height:400px;display:flex;align-items:center;justify-content:center;color:var(--green);font-size:1.1rem;font-weight:600;\'>Pakistan Map</div>'">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALUMNI / SUCCESS -->
+<section class="alumni-section">
+  <div class="container">
+    <div class="alumni-inner">
+      <div class="alumni-img reveal">
+        <img src="https://www.saylanimit.com/assets/alumni_grp.svg" alt="Alumni" onerror="this.outerHTML='<div style=\'background:var(--green-pale);border-radius:20px;height:380px;display:flex;align-items:center;justify-content:center;color:var(--green);font-size:3rem;\'><i class=&quot;fas fa-users&quot;></i></div>'">
+      </div>
+      <div class="alumni-text">
+        <div class="reveal">
+          <p class="section-label">Our Alumni</p>
+          <h2 class="section-title">We don't just teach IT<br><span>We manufacture success stories</span></h2>
+          <p style="margin-top:16px">Thousands of our alumni are powering the digital economy with innovation, skill, and passion. From Karachi to Islamabad, from Pakistan to the world — SMIT graduates are making a difference.</p>
+          <a href="#" class="btn-primary" style="display:inline-block;margin-top:8px;color:white;background:var(--green)">Explore Success Stories</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vision-section">
+  <div class="container">
+    <div class="reveal">
+      <p class="section-label">SMIT Vision</p>
+      <h2 class="section-title">Empowering <span style="color:#4ade80">10 million IT experts</span> to drive Pakistan's <span style="color:#4ade80">$100 billion</span> digital economy</h2>
+    </div>
+    <div class="vision-grid">
+      <div class="vision-card reveal">
+        <div class="vision-num">10M+</div>
+        <h3>IT Experts</h3>
+        <p>Training the next generation of skilled IT professionals to compete globally and drive innovation in Pakistan and beyond.</p>
+      </div>
+      <div class="vision-card reveal" style="transition-delay:.1s">
+        <div class="vision-num">$100B</div>
+        <h3>Digital Economy</h3>
+        <p>Contributing to Pakistan's economic growth through technology, innovation, and digital transformation at scale.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px;padding:28px;background:linear-gradient(to right, #0B73B7, rgba(109, 168, 0, 0.71));border-radius:var(--radius);border:1px solid rgba(255,255,255,.12)" class="reveal">
+      <h3 style="margin-bottom:10px">Be a Part of This Vision</h3>
+      <p style="color:rgba(255,255,255,.7);font-size:.9rem;margin-bottom:20px">Join thousands of students who are already transforming their careers and contributing to Pakistan's digital future</p>
+      <div class="vision-btns">
+        <a href="#" class="btn-primary">About SMIT</a>
+        <a href="#" class="btn-outline">Enroll Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo-wrap">
+        <img src="https://www.saylanimit.com/assets/transparent_logo.png" alt="SMIT Logo">
+        <span style="color:white;font-weight:700;font-size:1rem">SMIT</span>
+      </div>
+      <p>Empowering Pakistan's youth with world-class IT education and training programs to build a brighter digital future.</p>
+      <div class="contact-info">
+        <a href="#"><i class="fas fa-map-marker-alt" style="width:16px;color:var(--green)"></i> A-25, Bahadurabad Chowrangi, Karachi</a>
+        <a href="tel:+922111729526"><i class="fas fa-phone" style="width:16px;color:var(--green)"></i> +92 21 111 729 526</a>
+        <a href="mailto:saylanimass@gmail.com"><i class="fas fa-envelope" style="width:16px;color:var(--green)"></i> saylanimass@gmail.com</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#">Home</a>
+      <a href="#">Chat Us</a>
+      <a href="#">Enroll Now</a>
+      <a href="#">Download ID Card</a>
+      <a href="#">Check Results</a>
+    </div>
+    <div class="footer-col">
+      <h4>Our Courses</h4>
+      <a href="#">Flutter App Development</a>
+      <a href="#">IT Professional</a>
+      <a href="#">AI & Chatbot</a>
+      <a href="#">Python Programming</a>
+      <a href="#">CCTV Installation</a>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a href="#">Courses</a>
+      <a href="#">Campuses</a>
+      <a href="#">Contact Us</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2013 - 2026 Saylani Mass IT Training. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<a href="#home" class="back-top" id="backTop"><i class="fas fa-arrow-up"></i></a>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+    document.getElementById('backTop').classList.toggle('show', window.scrollY > 400);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .why-card, .course-card').forEach(el => observer.observe(el));
+
+  // Counter animation
+  function animateCount(el) {
+    const target = +el.dataset.count;
+    const suffix = el.dataset.suffix || '';
+    let start = 0;
+    const duration = 2000;
+    const step = target / (duration / 16);
+    const timer = setInterval(() => {
+      start += step;
+      if(start >= target) { start = target; clearInterval(timer); }
+      el.textContent = (start >= 1000 ? Math.floor(start).toLocaleString() : Math.floor(start)) + suffix;
+    }, 16);
+  }
+
+  const statsObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting) {
+        document.querySelectorAll('[data-count]').forEach(animateCount);
+        statsObserver.disconnect();
+      }
+    });
+  }, { threshold: 0.3 });
+  statsObserver.observe(document.querySelector('.stats'));
+
+  // Course filter
+  function filterCourses(cat, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.course-card').forEach(card => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      card.style.display = show ? 'block' : 'none';
+      if(show) setTimeout(() => card.classList.add('visible'), 50);
+    });
+  }
+
+  // Make all courses visible initially
+  document.querySelectorAll('.course-card').forEach((c,i) => {
+    setTimeout(() => c.classList.add('visible'), i * 60);
+  });
+
+  // City pills campus info
+  const campusData = {
+    'Karachi': 'A-25, Bahadurabad Chowrangi, Karachi — Main Campus. 15+ campuses across Karachi.',
+    'Faisalabad': 'Main Campus, Canal Road, Faisalabad. 3 campuses in Faisalabad.',
+    'Hyderabad': 'Latifabad Unit 8, Hyderabad. 2 campuses in Hyderabad.',
+    'Peshawar': 'University Road, Peshawar. 2 campuses in Peshawar.',
+    'Quetta': 'Satellite Town, Quetta. 1 campus in Quetta.',
+    'Islamabad': 'G-10 Markaz, Islamabad. 3 campuses in Islamabad.',
+    'Rawalpindi': 'Commercial Area, Rawalpindi. 2 campuses in Rawalpindi.',
+    'Gujranwala': 'Model Town, Gujranwala. 2 campuses in Gujranwala.',
+    'Sukkur': 'Military Road, Sukkur. 1 campus in Sukkur.',
+    'Lakki Marwat': 'Main Bazar, Lakki Marwat. 1 campus.'
+  };
+
+  document.querySelectorAll('.city-pill').forEach(pill => {
+    pill.addEventListener('click', function() {
+      document.querySelectorAll('.city-pill').forEach(p => p.classList.remove('active'));
+      this.classList.add('active');
+      const city = this.textContent;
+      const info = document.getElementById('campusInfo');
+      document.getElementById('campusCity').textContent = city;
+      document.getElementById('campusAddress').textContent = campusData[city] || '';
+      info.style.display = 'block';
+    });
+  });
+</script>
+</body>
+</html>
